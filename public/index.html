@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XO Multiplayer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>XO Multiplayer</h1>
+      <p class="sub">เล่น 2 คน คนละเครื่องผ่านอินเทอร์เน็ต โดยใช้รหัสห้องเดียวกัน</p>
+
+      <div id="joinBox" class="join-box">
+        <label>ชื่อของคุณ</label>
+        <input id="nameInput" type="text" placeholder="เช่น Guy" maxlength="16" />
+
+        <label>รหัสห้อง</label>
+        <input id="roomInput" type="text" placeholder="เช่น ABC123" maxlength="12" />
+
+        <button id="joinBtn">เข้าห้อง</button>
+      </div>
+
+      <div id="gameBox" class="hidden">
+        <div class="top-row">
+          <div>
+            <h2>ห้อง: <span id="roomText">-</span></h2>
+            <p id="youText">คุณคือ: -</p>
+          </div>
+          <button id="newRoundBtn" class="secondary">เริ่มรอบใหม่</button>
+        </div>
+
+        <div id="playersBox" class="players"></div>
+
+        <div id="statusText" class="status">กำลังรอ...</div>
+
+        <div id="board" class="board"></div>
+
+        <div id="messageBox" class="message"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
